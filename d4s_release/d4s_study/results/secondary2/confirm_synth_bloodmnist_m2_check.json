@@ -1,0 +1,246 @@
+{
+ "checks": [
+  {
+   "cond": "none",
+   "draw": 0,
+   "M1_replay": 0.912,
+   "M1_reg": 0.912
+  },
+  {
+   "cond": "none",
+   "draw": 1,
+   "M1_replay": 0.922,
+   "M1_reg": 0.922
+  },
+  {
+   "cond": "none",
+   "draw": 2,
+   "M1_replay": 0.872,
+   "M1_reg": 0.872
+  },
+  {
+   "cond": "none",
+   "draw": 3,
+   "M1_replay": 0.9,
+   "M1_reg": 0.9
+  },
+  {
+   "cond": "none",
+   "draw": 4,
+   "M1_replay": 0.91,
+   "M1_reg": 0.91
+  },
+  {
+   "cond": "none",
+   "draw": 5,
+   "M1_replay": 0.874,
+   "M1_reg": 0.874
+  },
+  {
+   "cond": "none",
+   "draw": 6,
+   "M1_replay": 0.862,
+   "M1_reg": 0.862
+  },
+  {
+   "cond": "none",
+   "draw": 7,
+   "M1_replay": 0.892,
+   "M1_reg": 0.892
+  },
+  {
+   "cond": "none",
+   "draw": 8,
+   "M1_replay": 0.926,
+   "M1_reg": 0.926
+  },
+  {
+   "cond": "none",
+   "draw": 9,
+   "M1_replay": 0.882,
+   "M1_reg": 0.882
+  },
+  {
+   "cond": "prevalence+defocus_blur",
+   "draw": 0,
+   "M1_replay": 0.85,
+   "M1_reg": 0.85
+  },
+  {
+   "cond": "prevalence+defocus_blur",
+   "draw": 1,
+   "M1_replay": 0.85,
+   "M1_reg": 0.85
+  },
+  {
+   "cond": "prevalence+defocus_blur",
+   "draw": 2,
+   "M1_replay": 0.836,
+   "M1_reg": 0.836
+  },
+  {
+   "cond": "prevalence+defocus_blur",
+   "draw": 3,
+   "M1_replay": 0.844,
+   "M1_reg": 0.844
+  },
+  {
+   "cond": "prevalence+defocus_blur",
+   "draw": 4,
+   "M1_replay": 0.832,
+   "M1_reg": 0.832
+  },
+  {
+   "cond": "prevalence+defocus_blur",
+   "draw": 5,
+   "M1_replay": 0.836,
+   "M1_reg": 0.836
+  },
+  {
+   "cond": "prevalence+defocus_blur",
+   "draw": 6,
+   "M1_replay": 0.832,
+   "M1_reg": 0.832
+  },
+  {
+   "cond": "prevalence+defocus_blur",
+   "draw": 7,
+   "M1_replay": 0.83,
+   "M1_reg": 0.83
+  },
+  {
+   "cond": "prevalence+defocus_blur",
+   "draw": 8,
+   "M1_replay": 0.838,
+   "M1_reg": 0.838
+  },
+  {
+   "cond": "prevalence+defocus_blur",
+   "draw": 9,
+   "M1_replay": 0.84,
+   "M1_reg": 0.84
+  },
+  {
+   "cond": "prevalence+contrast_down",
+   "draw": 0,
+   "M1_replay": 0.168,
+   "M1_reg": 0.168
+  },
+  {
+   "cond": "prevalence+contrast_down",
+   "draw": 1,
+   "M1_replay": 0.264,
+   "M1_reg": 0.264
+  },
+  {
+   "cond": "prevalence+contrast_down",
+   "draw": 2,
+   "M1_replay": 0.22,
+   "M1_reg": 0.22
+  },
+  {
+   "cond": "prevalence+contrast_down",
+   "draw": 3,
+   "M1_replay": 0.26,
+   "M1_reg": 0.26
+  },
+  {
+   "cond": "prevalence+contrast_down",
+   "draw": 4,
+   "M1_replay": 0.256,
+   "M1_reg": 0.256
+  },
+  {
+   "cond": "prevalence+contrast_down",
+   "draw": 5,
+   "M1_replay": 0.214,
+   "M1_reg": 0.214
+  },
+  {
+   "cond": "prevalence+contrast_down",
+   "draw": 6,
+   "M1_replay": 0.24,
+   "M1_reg": 0.24
+  },
+  {
+   "cond": "prevalence+contrast_down",
+   "draw": 7,
+   "M1_replay": 0.26,
+   "M1_reg": 0.26
+  },
+  {
+   "cond": "prevalence+contrast_down",
+   "draw": 8,
+   "M1_replay": 0.224,
+   "M1_reg": 0.224
+  },
+  {
+   "cond": "prevalence+contrast_down",
+   "draw": 9,
+   "M1_replay": 0.248,
+   "M1_reg": 0.248
+  },
+  {
+   "cond": "prevalence+pixelate",
+   "draw": 0,
+   "M1_replay": 0.854,
+   "M1_reg": 0.854
+  },
+  {
+   "cond": "prevalence+pixelate",
+   "draw": 1,
+   "M1_replay": 0.864,
+   "M1_reg": 0.864
+  },
+  {
+   "cond": "prevalence+pixelate",
+   "draw": 2,
+   "M1_replay": 0.858,
+   "M1_reg": 0.858
+  },
+  {
+   "cond": "prevalence+pixelate",
+   "draw": 3,
+   "M1_replay": 0.872,
+   "M1_reg": 0.872
+  },
+  {
+   "cond": "prevalence+pixelate",
+   "draw": 4,
+   "M1_replay": 0.83,
+   "M1_reg": 0.83
+  },
+  {
+   "cond": "prevalence+pixelate",
+   "draw": 5,
+   "M1_replay": 0.822,
+   "M1_reg": 0.822
+  },
+  {
+   "cond": "prevalence+pixelate",
+   "draw": 6,
+   "M1_replay": 0.828,
+   "M1_reg": 0.828
+  },
+  {
+   "cond": "prevalence+pixelate",
+   "draw": 7,
+   "M1_replay": 0.856,
+   "M1_reg": 0.856
+  },
+  {
+   "cond": "prevalence+pixelate",
+   "draw": 8,
+   "M1_replay": 0.874,
+   "M1_reg": 0.874
+  },
+  {
+   "cond": "prevalence+pixelate",
+   "draw": 9,
+   "M1_replay": 0.888,
+   "M1_reg": 0.888
+  }
+ ],
+ "minutes": 19.5,
+ "max_abs_diff_M1": 0.0
+}
