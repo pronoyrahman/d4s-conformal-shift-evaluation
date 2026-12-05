@@ -1,0 +1,88 @@
+{
+ "alpha": 0.1,
+ "d4s_variants": [
+  {
+   "kappa_frac": 1.0,
+   "gate": false,
+   "union": false,
+   "rounds": 1,
+   "name": "D4S"
+  },
+  {
+   "kappa_frac": 1.0,
+   "gate": false,
+   "union": false,
+   "rounds": 1,
+   "name": "abl_no_gate"
+  },
+  {
+   "kappa_frac": 1.0,
+   "gate": false,
+   "union": false,
+   "rounds": 1,
+   "name": "abl_no_union"
+  },
+  {
+   "kappa_frac": 0.0,
+   "gate": false,
+   "union": false,
+   "rounds": 1,
+   "name": "abl_no_shrink"
+  },
+  {
+   "kappa_frac": 1.0,
+   "gate": false,
+   "union": false,
+   "rounds": 0,
+   "name": "abl_no_cbbn"
+  },
+  {
+   "kappa_frac": 1.0,
+   "gate": true,
+   "union": false,
+   "rounds": 1,
+   "name": "explore_plus_gate"
+  },
+  {
+   "kappa_frac": 1.0,
+   "gate": false,
+   "union": true,
+   "rounds": 1,
+   "name": "explore_plus_union"
+  }
+ ],
+ "null_bootstrap": 200,
+ "null_level": 0.95,
+ "source_prior": "smoothed class frequencies of the drawn labelled source calibration set: (count+0.5)/(n+0.5K)",
+ "run_eacp": true,
+ "template_md5": "d25103ee8e5c522be319790d03be513b",
+ "dev_choice": "V_k1_plain",
+ "experiment_id": "d4s_confirm_natural",
+ "study": "natural",
+ "models": {
+  "dermamnist": [
+   "experiments/checkpoints/natshift_vidir_seed0/dermamnist_seed0_final.pt",
+   "experiments/checkpoints/natshift_vidir_seed1/dermamnist_seed1_final.pt",
+   "experiments/checkpoints/natshift_vidir_seed2/dermamnist_seed2_final.pt"
+  ]
+ },
+ "sizes": {
+  "dermamnist": {
+   "cal": 1000
+  }
+ },
+ "site_table": "datasets/processed/dermamnist_sites.csv",
+ "site_table_md5": "17c9086b3177d50a67afb0945846de45",
+ "target_fracs": [
+  0.4,
+  0.3,
+  0.3
+ ],
+ "control_cal_frac": 0.6,
+ "conditions": [
+  "natural_vidir_heldout",
+  "natural_rosendahl"
+ ],
+ "draws_per_model": 20,
+ "seed": 20261230
+}

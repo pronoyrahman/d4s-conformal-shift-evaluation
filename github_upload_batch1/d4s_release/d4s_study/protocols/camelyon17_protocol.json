@@ -1,0 +1,85 @@
+{
+ "name": "camelyon17_natural_shift_v1",
+ "purpose": "Second natural-shift evaluation for paper B (pre-registered before any Camelyon17 data are seen). Tests whether the dermatology finding (normalisation-adapting label-free CP collapses under natural site shift) replicates on histopathology hospitals.",
+ "data": {
+  "dataset": "Camelyon17-WILDS v1.0",
+  "loader": "wilds==2.0.1 get_dataset('camelyon17', download=True)",
+  "download_url_in_package": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/resolve/2ed40cf44d4e63de0e89f756e5ef95108127c1df/camelyon17_v1.0.tar.gz",
+  "licence": "CC0 1.0 (per WILDS)",
+  "subsample": "up to 12000 patches per (hospital, WILDS split), numpy default_rng(0)",
+  "resolution": "96x96 -> 32x32 bilinear",
+  "split_codes": {
+   "train": 0,
+   "id_val": 1,
+   "test": 2,
+   "val": 3
+  },
+  "source_hospitals": [
+   0,
+   3,
+   4
+  ],
+  "target_hospitals": {
+   "1": "WILDS val",
+   "2": "WILDS test"
+  }
+ },
+ "model": {
+  "arch": "ResNet-18, CIFAR stem (3x3 conv, no maxpool), 2 classes",
+  "train_split": "WILDS train",
+  "optimizer": "Adam lr 1e-3 wd 1e-4, cosine over 10 epochs, batch 128, random h/v flips",
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "evaluation": {
+  "alpha": 0.1,
+  "n_cal": 1000,
+  "n_u": 1000,
+  "n_oracle": 500,
+  "n_test": 1000,
+  "draws_per_condition": 10,
+  "calibration_source": "WILDS id_val (hospitals 0,3,4)",
+  "conditions": [
+   "natural prevalence",
+   "tumour prevalence 0.2 (class-stratified resampling)",
+   "tumour prevalence 0.8"
+  ],
+  "draw_rng": "numpy default_rng(1000 + seed), fixed order: hospital 1 then 2; natural, 0.2, 0.8; draws 0..9",
+  "methods": [
+   "M1_standard",
+   "M2_prevalence_only",
+   "M3_bn_only",
+   "M4_cb_bn",
+   "M5a_ECP",
+   "M5b_EACP",
+   "M6_oracle_source",
+   "M9_oracle_adapted",
+   "D4S"
+  ],
+  "d4s_config": "d4s_chosen_config.json (kappa_frac 1.0, no gate, no union, 1 round), unchanged",
+  "unit_of_replication": "training seed (3); draws measure split variability only"
+ },
+ "normalisation_adapting_methods": [
+  "M3_bn_only",
+  "M4_cb_bn",
+  "M5b_EACP",
+  "D4S"
+ ],
+ "analysis": {
+  "table": "seed-mean coverage, set size, accuracy per (target hospital, condition, method); produced by camelyon_d4s.py summary",
+  "C1_replication_of_collapse": "REPLICATES if, in the natural-prevalence condition of at least one target hospital, every normalisation-adapting method has seed-mean coverage < 87% and every individual seed < 87%. Otherwise DOES NOT REPLICATE, and paper B's claim is restricted to the dermatology shift.",
+  "C2_baseline_failure": "Count (target hospital x condition) cells in which no label-free method (M1-M5b) reaches >= 87% coverage with set size <= 1.5 x M9 size.",
+  "C3_D4S_vs_strongest": "Same rule as gate N1 of the confirmatory protocol: strongest baseline S = highest-coverage label-free baseline with size <= 1.5 x M9; report D4S - S per seed and its mean. Reported descriptively; it cannot overturn the Stage-8 NO-GO for the method claim.",
+  "reporting": "All cells reported, including any where adaptation helps. Camelyon17 results are reported separately from MedMNIST synthetic and HAM10000 natural results."
+ },
+ "code_md5": {
+  "camelyon_d4s.py": "038e186568b904d4a1357e68ca7062f7",
+  "d4lib.py": "22a4373d817f726286f2aa35903957f8",
+  "d4s_methods.py": "942f6fcc209164490c4059ea3dfab576",
+  "d4s_chosen_config.json": "ff36aa4e755463969a6e20e7e7c34a15"
+ },
+ "registered_utc": "2026-12-04T06:13:14Z"
+}

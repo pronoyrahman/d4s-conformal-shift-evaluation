@@ -1,0 +1,23 @@
+{
+ "dataset": "bloodmnist",
+ "model": "experiments/checkpoints/pilot_v1/bloodmnist_seed0_final.pt",
+ "pool": {
+  "pool_size": 5124,
+  "removed": {
+   "dup_of_train": 8,
+   "dup_within_pool": 1
+  },
+  "class_counts": [
+   362,
+   932,
+   466,
+   869,
+   365,
+   427,
+   998,
+   705
+  ]
+ },
+ "protocol": "protocols/dev_protocol.json",
+ "minutes": 59.3
+}
