@@ -1,0 +1,30 @@
+36a4c42bf824f5708420179ee87ef79c  protocols/camelyon17_protocol.json
+registered 2026-12-04T06:13:14Z before any Camelyon17 data were downloaded or seen; code MD5s listed inside the protocol
+
+2026-12-04T08:04Z  Colab run note: the MD5 verification cell failed for d4s_chosen_config.json only
+(got cba28c55..., i.e. the registered bytes plus one trailing newline appended by %%writefile).
+camelyon_d4s.py, d4lib.py and d4s_methods.py verified OK. The verification cell was amended to also
+accept b.rstrip(b'\n'); after that all four files verified OK against the registered MD5s
+(config ff36aa4e...). No registered code or protocol changed. make_camelyon_notebook.py updated to match.
+
+=== Camelyon17 run record (2026-12-04, researcher's Colab account, free tier) ===
+08:10Z prepare: 90,011 patches -> camelyon_32.npz (MD5 2adecd48dbd32e60c25188e67d52fac0)
+08:14-08:33Z train seeds 0,1,2 on a T4 (checkpoint MD5s in results/camelyon/RAW_FILES_MD5.txt)
+Evaluation (registered CPU code, unchanged; code MD5s verified OK in every runtime):
+- seed 0: started on the T4 runtime (4 draws, ~227 s/draw); that runtime ended ~08:50Z when its browser tab was
+  navigated away; resumed 10:15Z on a CPU runtime (resume skipped the 4 finished draws); complete 15:45Z.
+- seed 2: CPU runtime (notebook copy), 10:06-15:15Z.
+- seed 1: split over the two allowed free-tier sessions using the registered resume mechanism. Each runtime got a
+  results file pre-filled with placeholder lines ({"placeholder": true, key}) for the draws the other runtime computes;
+  the evaluate step skips listed draws but still replays the draw generator, so every computed draw equals the
+  registered sequential draw. Part B (35 draws) began 15:19Z; its runtime ended ~16:40Z after 15 draws and was
+  restarted 17:26Z (resume). Part A (25 draws) began 16:06Z. When A finished (18:42Z) it took B's last 4 draws as
+  part C (H2, tumour 0.8, draws 6-9); B was interrupted at 19:06Z after draw 5, mid-way through draw 6 (no line
+  written). Real draws: A 25 + B 31 + C 4 = 60; no key computed twice.
+- Total 180/180 draws; analysis by analyze_camelyon.py (rules C1-C3 as registered), run in Colab; summary JSON
+  transcribed to results/camelyon/camelyon_analysis.json and checked for internal consistency (0 issues).
+Deviation notes: (i) CPU type differs between runtimes (T4-VM CPU for 4 draws of seed 0, standard CPU VMs otherwise);
+the protocol does not fix the machine. (ii) Notebook-level changes only: MD5-check cell accepts b.rstrip(b'\n');
+files.download disabled; per-runtime seed loops; seed-1 split cells. No registered code, setting or rule changed.
+Result: C1 REPLICATES (both target hospitals); C2 6 of 6 baseline-failure cells; C3 D4S - S from -17.4 to -0.2 points.
+EXPERIMENTS FROZEN after this run (2026-12-04 ~19:15Z): no further training, testing or evaluation.

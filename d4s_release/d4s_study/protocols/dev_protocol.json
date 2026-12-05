@@ -1,0 +1,164 @@
+{
+ "experiment_id": "d4s_dev",
+ "study": "dev",
+ "registered_utc": "2026-12-03T06:02:41Z",
+ "purpose": "DEVELOPMENT run for the D4-S method revision. Seed-0 pilot_v1 models only. Conditions deliberately DIFFERENT from the pilot and from the confirmatory study (different corruptions, different prevalence vectors). Used to choose ONE D4-S configuration by the pre-registered selection rule below. Not evidence for any claim.",
+ "alpha": 0.1,
+ "models": {
+  "bloodmnist": [
+   "experiments/checkpoints/pilot_v1/bloodmnist_seed0_final.pt"
+  ],
+  "dermamnist": [
+   "experiments/checkpoints/pilot_v1/dermamnist_seed0_final.pt"
+  ]
+ },
+ "sizes": {
+  "dermamnist": {
+   "cal": 400,
+   "u": 300,
+   "oracle": 300,
+   "test": 300
+  },
+  "bloodmnist": {
+   "cal": 800,
+   "u": 500,
+   "oracle": 500,
+   "test": 500
+  }
+ },
+ "prevalence": {
+  "dermamnist": {
+   "type": "scale",
+   "classes": [
+    2,
+    4
+   ],
+   "factor": 2.5,
+   "note": "benign keratosis and melanoma x2.5 then renormalised (dev only)"
+  },
+  "bloodmnist": {
+   "type": "scale",
+   "classes": [
+    0,
+    4,
+    7
+   ],
+   "factor": 0.4,
+   "note": "basophil, lymphocyte, platelet x0.4 then renormalised (dev only)"
+  }
+ },
+ "corruptions": [
+  "motion_blur",
+  "brightness_down"
+ ],
+ "severity_index": 2,
+ "conditions": [
+  "none",
+  "prevalence",
+  "motion_blur",
+  "brightness_down",
+  "prevalence+motion_blur",
+  "prevalence+brightness_down"
+ ],
+ "draws_per_model": 10,
+ "seed": 20261210,
+ "source_prior": "smoothed class frequencies of the drawn labelled source calibration set: (count+0.5)/(n+0.5K)",
+ "null_bootstrap": 200,
+ "null_level": 0.95,
+ "run_eacp": true,
+ "d4s_variants": [
+  {
+   "name": "A_D4_original",
+   "kappa_frac": 0.0,
+   "rounds": 3,
+   "gate": false,
+   "union": false
+  },
+  {
+   "name": "V_k0_plain",
+   "kappa_frac": 0.0,
+   "rounds": 1,
+   "gate": false,
+   "union": false
+  },
+  {
+   "name": "V_k0_gate",
+   "kappa_frac": 0.0,
+   "rounds": 1,
+   "gate": true,
+   "union": false
+  },
+  {
+   "name": "V_k0_union",
+   "kappa_frac": 0.0,
+   "rounds": 1,
+   "gate": false,
+   "union": true
+  },
+  {
+   "name": "V_k0_gate_union",
+   "kappa_frac": 0.0,
+   "rounds": 1,
+   "gate": true,
+   "union": true
+  },
+  {
+   "name": "V_k025_plain",
+   "kappa_frac": 0.25,
+   "rounds": 1,
+   "gate": false,
+   "union": false
+  },
+  {
+   "name": "V_k025_gate",
+   "kappa_frac": 0.25,
+   "rounds": 1,
+   "gate": true,
+   "union": false
+  },
+  {
+   "name": "V_k025_union",
+   "kappa_frac": 0.25,
+   "rounds": 1,
+   "gate": false,
+   "union": true
+  },
+  {
+   "name": "V_k025_gate_union",
+   "kappa_frac": 0.25,
+   "rounds": 1,
+   "gate": true,
+   "union": true
+  },
+  {
+   "name": "V_k1_plain",
+   "kappa_frac": 1.0,
+   "rounds": 1,
+   "gate": false,
+   "union": false
+  },
+  {
+   "name": "V_k1_gate",
+   "kappa_frac": 1.0,
+   "rounds": 1,
+   "gate": true,
+   "union": false
+  },
+  {
+   "name": "V_k1_union",
+   "kappa_frac": 1.0,
+   "rounds": 1,
+   "gate": false,
+   "union": true
+  },
+  {
+   "name": "V_k1_gate_union",
+   "kappa_frac": 1.0,
+   "rounds": 1,
+   "gate": true,
+   "union": true
+  }
+ ],
+ "selection_rule": "Among the 12 V_* variants: for each of the 12 (dataset x condition) combinations compute mean coverage and mean set size over the 10 draws. Feasible = mean size <= 1.5 x mean size of M9_oracle_adapted in every combination. Choose the feasible variant with the largest MINIMUM (over combinations) mean coverage; ties within 0.005 broken by the smaller mean (over combinations) size ratio to M9. If no variant is feasible, choose by the same max-min coverage rule ignoring size, and flag the size problem.",
+ "no_theory_claim": "No coverage guarantee is claimed under joint shift."
+}

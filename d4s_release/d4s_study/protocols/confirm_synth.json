@@ -1,0 +1,136 @@
+{
+ "alpha": 0.1,
+ "d4s_variants": [
+  {
+   "kappa_frac": 1.0,
+   "gate": false,
+   "union": false,
+   "rounds": 1,
+   "name": "D4S"
+  },
+  {
+   "kappa_frac": 1.0,
+   "gate": false,
+   "union": false,
+   "rounds": 1,
+   "name": "abl_no_gate"
+  },
+  {
+   "kappa_frac": 1.0,
+   "gate": false,
+   "union": false,
+   "rounds": 1,
+   "name": "abl_no_union"
+  },
+  {
+   "kappa_frac": 0.0,
+   "gate": false,
+   "union": false,
+   "rounds": 1,
+   "name": "abl_no_shrink"
+  },
+  {
+   "kappa_frac": 1.0,
+   "gate": false,
+   "union": false,
+   "rounds": 0,
+   "name": "abl_no_cbbn"
+  },
+  {
+   "kappa_frac": 1.0,
+   "gate": false,
+   "union": false,
+   "rounds": 3,
+   "name": "abl_loop3"
+  },
+  {
+   "name": "A_D4_original",
+   "kappa_frac": 0.0,
+   "rounds": 3,
+   "gate": false,
+   "union": false
+  },
+  {
+   "kappa_frac": 1.0,
+   "gate": true,
+   "union": false,
+   "rounds": 1,
+   "name": "explore_plus_gate"
+  },
+  {
+   "kappa_frac": 1.0,
+   "gate": false,
+   "union": true,
+   "rounds": 1,
+   "name": "explore_plus_union"
+  }
+ ],
+ "null_bootstrap": 200,
+ "null_level": 0.95,
+ "source_prior": "smoothed class frequencies of the drawn labelled source calibration set: (count+0.5)/(n+0.5K)",
+ "run_eacp": true,
+ "template_md5": "d25103ee8e5c522be319790d03be513b",
+ "dev_choice": "V_k1_plain",
+ "experiment_id": "d4s_confirm_synth",
+ "study": "confirm_synth",
+ "models": {
+  "bloodmnist": [
+   "experiments/checkpoints/pilot_v1/bloodmnist_seed0_final.pt",
+   "experiments/checkpoints/d4s_seed1/bloodmnist_seed1_final.pt",
+   "experiments/checkpoints/d4s_seed2/bloodmnist_seed2_final.pt"
+  ],
+  "dermamnist": [
+   "experiments/checkpoints/pilot_v1/dermamnist_seed0_final.pt",
+   "experiments/checkpoints/d4s_seed1/dermamnist_seed1_final.pt",
+   "experiments/checkpoints/d4s_seed2/dermamnist_seed2_final.pt"
+  ]
+ },
+ "sizes": {
+  "dermamnist": {
+   "cal": 400,
+   "u": 300,
+   "oracle": 300,
+   "test": 300
+  },
+  "bloodmnist": {
+   "cal": 800,
+   "u": 500,
+   "oracle": 500,
+   "test": 500
+  }
+ },
+ "prevalence": {
+  "dermamnist": {
+   "type": "set_one",
+   "class": 5,
+   "value": 0.3
+  },
+  "bloodmnist": {
+   "type": "scale",
+   "classes": [
+    1,
+    3,
+    6
+   ],
+   "factor": 0.4
+  }
+ },
+ "corruptions": [
+  "defocus_blur",
+  "contrast_down",
+  "pixelate"
+ ],
+ "severity_index": 2,
+ "conditions": [
+  "none",
+  "prevalence",
+  "defocus_blur",
+  "contrast_down",
+  "pixelate",
+  "prevalence+defocus_blur",
+  "prevalence+contrast_down",
+  "prevalence+pixelate"
+ ],
+ "draws_per_model": 10,
+ "seed": 20261220
+}

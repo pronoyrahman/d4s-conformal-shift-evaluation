@@ -1,0 +1,8 @@
+d41d8cd98f00b204e9800998ecf8427e  __init__.py
+ae08d8dd5686a4497dabd9fd07187bec  base.py
+9a28b3418b2154e6d2a4fdee2e03ad4d  compression.py
+b7c6106d66f19788ee25e5bb04e175e7  enhance.py
+1bd34195fa14f37f97e3d0bed9995c66  filter.py
+e0b1df5194763e41d6b7f00b1bb42450  microscopy.py
+7b37b8c3a02e8382e759ef8577cfad3b  noise.py
+16aaf20869c83310a65cbe6b967c40bf  registry.py

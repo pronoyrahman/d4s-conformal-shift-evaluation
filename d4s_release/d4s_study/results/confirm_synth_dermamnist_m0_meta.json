@@ -1,0 +1,22 @@
+{
+ "dataset": "dermamnist",
+ "model": "experiments/checkpoints/pilot_v1/dermamnist_seed0_final.pt",
+ "pool": {
+  "pool_size": 3007,
+  "removed": {
+   "dup_of_train": 0,
+   "dup_within_pool": 1
+  },
+  "class_counts": [
+   99,
+   155,
+   330,
+   35,
+   334,
+   2011,
+   43
+  ]
+ },
+ "protocol": "protocols/confirm_synth.json",
+ "minutes": 0.0
+}

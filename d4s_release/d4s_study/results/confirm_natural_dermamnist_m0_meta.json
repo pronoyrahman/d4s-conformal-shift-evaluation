@@ -1,0 +1,28 @@
+{
+ "dataset": "dermamnist",
+ "model": "experiments/checkpoints/natshift_vidir_seed0/dermamnist_seed0_final.pt",
+ "pool": {
+  "source_pool_vidir_clean": 1597,
+  "target_pool_rosendahl": 2259,
+  "source_counts": [
+   3,
+   24,
+   90,
+   12,
+   77,
+   1365,
+   26
+  ],
+  "target_counts": [
+   295,
+   296,
+   490,
+   30,
+   342,
+   803,
+   3
+  ]
+ },
+ "protocol": "protocols/confirm_natural.json",
+ "minutes": 0.0
+}

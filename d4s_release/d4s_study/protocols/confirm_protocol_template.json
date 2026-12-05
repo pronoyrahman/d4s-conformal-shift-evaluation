@@ -1,0 +1,133 @@
+{
+ "experiment_id": "d4s_confirm",
+ "registered_utc": "2026-12-03T06:07:30Z",
+ "status": "PRE-REGISTERED while the development run was still in progress and before any development result was inspected. The D4-S configuration is NOT chosen here; it is whatever the pre-registered development selection rule (protocols/dev_protocol.json) returns in results/dev_selection.json. Concrete run files (confirm_synth.json, confirm_natural.json) are generated from this template by code/make_confirm_protocols.py without any other change.",
+ "alpha": 0.1,
+ "variants_from_dev_choice": {
+  "D4S": "chosen configuration (kappa_frac, gate, union, rounds=1)",
+  "abl_no_gate": "chosen with gate=false",
+  "abl_no_union": "chosen with union=false",
+  "abl_no_shrink": "chosen with kappa_frac=0 (MLE-EM)",
+  "abl_no_cbbn": "chosen with rounds=0 (no class-balanced BN; prevalence from plain BN-adapted posteriors)",
+  "abl_loop3": "chosen with rounds=3 (alternating loop as in pilot D4)",
+  "A_D4_original": "pilot D4: kappa 0, rounds 3, no gate, no union"
+ },
+ "baselines": [
+  "M1_standard",
+  "M2_prevalence_only",
+  "M3_bn_only",
+  "M4_cb_bn",
+  "M5a_ECP",
+  "M5b_EACP"
+ ],
+ "references": [
+  "M6_oracle_source",
+  "M9_oracle_adapted (size reference for all gates)"
+ ],
+ "synthetic": {
+  "models": {
+   "bloodmnist": [
+    "experiments/checkpoints/pilot_v1/bloodmnist_seed0_final.pt",
+    "experiments/checkpoints/d4s_seed1/bloodmnist_seed1_final.pt",
+    "experiments/checkpoints/d4s_seed2/bloodmnist_seed2_final.pt"
+   ],
+   "dermamnist": [
+    "experiments/checkpoints/pilot_v1/dermamnist_seed0_final.pt",
+    "experiments/checkpoints/d4s_seed1/dermamnist_seed1_final.pt",
+    "experiments/checkpoints/d4s_seed2/dermamnist_seed2_final.pt"
+   ]
+  },
+  "sizes": {
+   "dermamnist": {
+    "cal": 400,
+    "u": 300,
+    "oracle": 300,
+    "test": 300
+   },
+   "bloodmnist": {
+    "cal": 800,
+    "u": 500,
+    "oracle": 500,
+    "test": 500
+   }
+  },
+  "prevalence": {
+   "dermamnist": {
+    "type": "set_one",
+    "class": 5,
+    "value": 0.3
+   },
+   "bloodmnist": {
+    "type": "scale",
+    "classes": [
+     1,
+     3,
+     6
+    ],
+    "factor": 0.4
+   }
+  },
+  "prevalence_note": "same target prevalence as the pilot (seen in the pilot)",
+  "corruptions": [
+   "defocus_blur",
+   "contrast_down",
+   "pixelate"
+  ],
+  "corruption_note": "defocus_blur and contrast_down were used in the pilot (previously seen conditions, disclosed); pixelate is held out (never used in pilot or development). Severity 3 (index 2).",
+  "severity_index": 2,
+  "conditions": [
+   "none",
+   "prevalence",
+   "defocus_blur",
+   "contrast_down",
+   "pixelate",
+   "prevalence+defocus_blur",
+   "prevalence+contrast_down",
+   "prevalence+pixelate"
+  ],
+  "draws_per_model": 10,
+  "seed": 20261220
+ },
+ "natural": {
+  "models": {
+   "dermamnist": [
+    "experiments/checkpoints/natshift_vidir_seed0/dermamnist_seed0_final.pt",
+    "experiments/checkpoints/natshift_vidir_seed1/dermamnist_seed1_final.pt",
+    "experiments/checkpoints/natshift_vidir_seed2/dermamnist_seed2_final.pt"
+   ]
+  },
+  "site_table": "datasets/processed/dermamnist_sites.csv",
+  "site_table_md5": "17c9086b3177d50a67afb0945846de45",
+  "source_pool": "ViDIR (Vienna) val+test images whose lesion_id never occurs in ViDIR train and that are not exact duplicates of a training image",
+  "target_pool": "all 2259 Rosendahl (Queensland) images (never seen by the ViDIR-trained models); natural prevalence, no resampling",
+  "sizes": {
+   "dermamnist": {
+    "cal": 1000
+   }
+  },
+  "target_fracs": [
+   0.4,
+   0.3,
+   0.3
+  ],
+  "control_cal_frac": 0.6,
+  "conditions": [
+   "natural_vidir_heldout",
+   "natural_rosendahl"
+  ],
+  "draws_per_model": 20,
+  "seed": 20261230,
+  "note": "All splits lesion-disjoint. The natural shift was never used for development or any design decision."
+ },
+ "statistics": "Unit of independent replication = training seed (3 per dataset). For each seed: mean over draws. Report mean over seeds, SD over seeds, and the per-seed values; draw-level SD is reported separately as calibration-split variability. Paired differences (D4S minus strongest baseline) are computed within draw and averaged per seed. A hierarchical bootstrap (resample seeds, then draws within seed; 2000 replicates) gives 95% intervals, reported as descriptive given only 3 seeds.",
+ "gates": {
+  "strongest_baseline_S": "per cell, among the 6 baselines: highest mean coverage among those with mean size <= 1.5 x M9 mean size; if none qualifies, the highest mean coverage",
+  "G1_baselines_fail": "PASS if in >= 3 of the 6 synthetic combined cells no baseline reaches mean coverage >= 0.87 with mean size <= 1.5 x M9",
+  "G2_D4S_improves_synthetic": "PASS if in >= 3 of the 6 synthetic combined cells: mean over seeds of (D4S - S) >= 0.03 AND (D4S - S) > 0 for every seed AND D4S mean size <= 1.5 x M9",
+  "G3_guardrail": "PASS if in every synthetic no-shift/single-shift cell (none, prevalence, defocus_blur, contrast_down, pixelate; both datasets) D4S mean coverage >= min(0.87, M3_bn_only mean - 0.01)",
+  "N1_natural_improves": "PASS if on natural_rosendahl: mean over seeds of (D4S - S) >= 0.03 AND > 0 for every seed AND D4S mean size <= 1.5 x M9",
+  "N2_natural_control": "PASS if on natural_vidir_heldout D4S mean coverage >= min(0.87, M3_bn_only mean - 0.01)",
+  "decision": "GO (method paper): G1, G2, G3, N1, N2 all pass. CONDITIONAL GO: G1, G3 and N2 pass and exactly one of G2/N1 passes. NO-GO for the D4-S method claim otherwise; the project then pivots to the pre-selected backup (benchmark paper) using these same results, with no new experiments and no threshold changes."
+ },
+ "no_theory_claim": "No coverage guarantee is claimed under joint shift or with estimated weights. The union safeguard's only property: on each draw its sets contain the unweighted adapted-model sets, so its coverage is >= theirs (deterministic)."
+}

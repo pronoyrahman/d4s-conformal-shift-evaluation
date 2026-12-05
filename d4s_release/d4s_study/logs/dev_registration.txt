@@ -1,0 +1,5 @@
+7e196972e0f204ea79bfbcc0dc5d0d63  protocols/dev_protocol.json
+22a4373d817f726286f2aa35903957f8  code/d4lib.py
+5853f9414529d1c3afe132ceb6c5ce65  code/d4s_methods.py
+fb3601705ce62f4fe4139d4e2a57f1f0  code/run_d4s.py
+Registered before any dev run. Smoke test (1 draw x 2 conditions, DermaMNIST) was run only to check the code; its output was deleted and not used for any decision.

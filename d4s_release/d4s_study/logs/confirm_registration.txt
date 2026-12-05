@@ -1,0 +1,17 @@
+d25103ee8e5c522be319790d03be513b  protocols/confirm_protocol_template.json
+50eee02b49feef45d6d828c39a3d1d6f  protocols/confirm_synth.json
+3520a18ed38edac0176664cb362252fb  protocols/confirm_natural.json
+c3e5fc929d931e9b1222503e609ae170  code/analyze_confirm.py
+b6b02a21bb8d93fed9bdc44de890c125  code/analyze_dev.py
+1ae3eb05611099f790b7e52f0648963b  code/camelyon_d4s.py
+22a4373d817f726286f2aa35903957f8  code/d4lib.py
+5853f9414529d1c3afe132ceb6c5ce65  code/d4s_methods.py
+8557312317002f86b1b84ebcf6a51283  code/make_confirm_protocols.py
+ac649c105a3f755451f3e311e575e5cb  code/make_figures.py
+e1321ef99d2cfc53d6cfbfadff355c97  code/run_d4s.py
+2026-12-03T07:41:26Z confirm protocols generated; confirmatory runs may start
+5146c456de80d363f084b64ce96b0062  protocols/confirm_natural.json
+d25103ee8e5c522be319790d03be513b  protocols/confirm_protocol_template.json
+50eee02b49feef45d6d828c39a3d1d6f  protocols/confirm_synth.json
+942f6fcc209164490c4059ea3dfab576  code/d4s_methods.py
+b4ee4eb8d9c7462100a08324cbdadc8b  code/make_confirm_protocols.py

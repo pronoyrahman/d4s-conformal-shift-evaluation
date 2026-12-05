@@ -1,0 +1,97 @@
+{
+ "summary": {
+  "V_k0_plain": {
+   "min_cov": 0.8336666666666668,
+   "mean_cov": 0.8755333333333333,
+   "max_size_ratio": 0.9984502988709323,
+   "mean_size_ratio": 0.9379319854577287,
+   "feasible": true
+  },
+  "V_k0_gate": {
+   "min_cov": 0.827,
+   "mean_cov": 0.8747944444444444,
+   "max_size_ratio": 0.9982289129953511,
+   "mean_size_ratio": 0.9375710848306579,
+   "feasible": true
+  },
+  "V_k0_union": {
+   "min_cov": 0.841,
+   "mean_cov": 0.8795111111111112,
+   "max_size_ratio": 1.0006648936170213,
+   "mean_size_ratio": 0.9480467568189693,
+   "feasible": true
+  },
+  "V_k0_gate_union": {
+   "min_cov": 0.8343333333333334,
+   "mean_cov": 0.8774333333333333,
+   "max_size_ratio": 1.00177304964539,
+   "mean_size_ratio": 0.943296621070267,
+   "feasible": true
+  },
+  "V_k025_plain": {
+   "min_cov": 0.843,
+   "mean_cov": 0.8813277777777778,
+   "max_size_ratio": 1.0197251773049645,
+   "mean_size_ratio": 0.9488265161736235,
+   "feasible": true
+  },
+  "V_k025_gate": {
+   "min_cov": 0.8346666666666668,
+   "mean_cov": 0.8799444444444444,
+   "max_size_ratio": 1.0208333333333335,
+   "mean_size_ratio": 0.9463463627673968,
+   "feasible": true
+  },
+  "V_k025_union": {
+   "min_cov": 0.843,
+   "mean_cov": 0.8823277777777778,
+   "max_size_ratio": 1.022163120567376,
+   "mean_size_ratio": 0.9517368370320834,
+   "feasible": true
+  },
+  "V_k025_gate_union": {
+   "min_cov": 0.8346666666666668,
+   "mean_cov": 0.8799444444444444,
+   "max_size_ratio": 1.0208333333333335,
+   "mean_size_ratio": 0.9463463627673968,
+   "feasible": true
+  },
+  "V_k1_plain": {
+   "min_cov": 0.8400000000000001,
+   "mean_cov": 0.8793833333333333,
+   "max_size_ratio": 1.0234929078014183,
+   "mean_size_ratio": 0.9456925752145388,
+   "feasible": true
+  },
+  "V_k1_gate": {
+   "min_cov": 0.8343333333333334,
+   "mean_cov": 0.8774722222222223,
+   "max_size_ratio": 1.0208333333333335,
+   "mean_size_ratio": 0.9417293193563917,
+   "feasible": true
+  },
+  "V_k1_union": {
+   "min_cov": 0.8400000000000001,
+   "mean_cov": 0.8796611111111111,
+   "max_size_ratio": 1.0234929078014183,
+   "mean_size_ratio": 0.9465028882900451,
+   "feasible": true
+  },
+  "V_k1_gate_union": {
+   "min_cov": 0.8343333333333334,
+   "mean_cov": 0.8774722222222223,
+   "max_size_ratio": 1.0208333333333335,
+   "mean_size_ratio": 0.9417293193563917,
+   "feasible": true
+  }
+ },
+ "chosen": "V_k1_plain",
+ "feasible_nonempty": true,
+ "tied": [
+  "V_k0_union",
+  "V_k025_plain",
+  "V_k025_union",
+  "V_k1_plain",
+  "V_k1_union"
+ ]
+}
